@@ -82,9 +82,9 @@ class TaskController extends Controller
         $task = $request->user()->tasks()->findOrFail($id);
         $task->update([
             'title' => $validatedData['title'],
-            'description' => $validatedData['description'],
+            'description' => $validatedData['description'] ?? null,
             'is_completed' => $request->has('is_completed'),
-            'due_at' => $validatedData['due_at'],
+            'due_at' => $validatedData['due_at'] ?? null,
         ]);
 
         return redirect()->route('tasks.index')->with('success', 'Task updated successfully!');

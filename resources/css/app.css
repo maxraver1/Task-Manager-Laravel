@@ -1,3 +1,131 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Mevolut Fintech Design System - Custom Utilities */
+
+@layer base {
+    body {
+        @apply bg-ultra-dark text-white antialiased;
+        font-family: 'Inter', sans-serif;
+    }
+}
+
+@layer components {
+    /* Glassmorphism Card */
+    .glass-card {
+        @apply bg-ultra-dark-card/80 backdrop-blur-glass border border-charcoal rounded-card;
+    }
+
+    .glass-card-hover {
+        @apply glass-card hover:border-charcoal-light transition-all duration-300;
+    }
+
+    /* Status Pills */
+    .status-pill {
+        @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+    }
+
+    .status-pill-completed {
+        @apply status-pill bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+    }
+
+    .status-pill-pending {
+        @apply status-pill bg-amber-500/10 text-amber-400 border border-amber-500/20;
+    }
+
+    .status-pill-overdue {
+        @apply status-pill bg-rose-500/10 text-rose-400 border border-rose-500/20;
+    }
+
+    /* Status Dot */
+    .status-dot {
+        @apply w-2 h-2 rounded-full animate-pulse;
+    }
+
+    /* Premium Buttons */
+    .btn-primary {
+        @apply px-6 py-3 rounded-xl bg-electric-lime-500 text-ultra-dark font-bold hover:bg-electric-lime-200 shadow-lg shadow-electric-lime-500/20 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98];
+    }
+
+    .btn-secondary {
+        @apply px-6 py-3 rounded-xl border border-charcoal text-white font-bold hover:bg-charcoal/50 transition-all duration-300;
+    }
+
+    .btn-ghost {
+        @apply px-4 py-2 rounded-xl bg-charcoal/30 text-white/70 hover:text-white hover:bg-charcoal/50 transition-all duration-300;
+    }
+
+    /* Premium Inputs */
+    .input-mevolut {
+        @apply w-full bg-ultra-dark-card border border-charcoal rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-electric-lime-500/50 focus:border-electric-lime-500 transition-all;
+    }
+
+    /* Sidebar Navigation */
+    .nav-link {
+        @apply flex items-center gap-3 px-4 py-3 rounded-xl text-white/60 hover:text-white hover:bg-charcoal/30 transition-all duration-300 font-medium;
+    }
+
+    .nav-link-active {
+        @apply nav-link bg-electric-lime-500/10 text-electric-lime-200 border-l-4 border-electric-lime-500;
+    }
+}
+
+@layer utilities {
+    /* Smooth Animations */
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.5s ease-out;
+    }
+
+    .animate-scale-in {
+        animation: scaleIn 0.3s ease-out;
+    }
+
+    /* Custom Scrollbar */
+    .scrollbar-mevolut::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .scrollbar-mevolut::-webkit-scrollbar-track {
+        @apply bg-ultra-dark-card;
+    }
+
+    .scrollbar-mevolut::-webkit-scrollbar-thumb {
+        @apply bg-charcoal rounded-full hover:bg-charcoal-light;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
