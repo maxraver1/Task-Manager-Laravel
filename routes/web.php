@@ -5,10 +5,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (auth()->check()) {
-        return redirect()->route('tasks.index');
-    }
-    return view('landing');
+    return redirect()->route('tasks.index');
 });
 
 Route::middleware('auth')->group(function () {
