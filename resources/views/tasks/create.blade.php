@@ -59,6 +59,63 @@
                 <p class="mt-2 text-xs text-white/30">Optional: Provide additional details about the task</p>
             </div>
 
+            <!-- Priority Selector (Eisenhower Matrix) -->
+            <div>
+                <label class="block text-sm font-bold text-white mb-3 uppercase tracking-wider">
+                    Priority (Eisenhower Matrix)
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Urgent & Important -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="priority" value="urgent_important" class="peer sr-only" {{ old('priority') == 'urgent_important' ? 'checked' : '' }}>
+                        <div class="glass-card p-4 peer-checked:border-electric-lime-500 peer-checked:bg-electric-lime-500/10 hover:border-electric-lime-500/50 transition-all">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-2xl">🔥</span>
+                                <span class="font-bold text-white text-sm">Do First</span>
+                            </div>
+                            <p class="text-xs text-white/50">Urgent & Important</p>
+                        </div>
+                    </label>
+
+                    <!-- Not Urgent & Important -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="priority" value="not_urgent_important" class="peer sr-only" {{ old('priority') == 'not_urgent_important' ? 'checked' : '' }}>
+                        <div class="glass-card p-4 peer-checked:border-blue-500 peer-checked:bg-blue-500/10 hover:border-blue-500/50 transition-all">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-2xl">📅</span>
+                                <span class="font-bold text-white text-sm">Schedule</span>
+                            </div>
+                            <p class="text-xs text-white/50">Important & Not Urgent</p>
+                        </div>
+                    </label>
+
+                    <!-- Urgent & Not Important -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="priority" value="urgent_not_important" class="peer sr-only" {{ old('priority') == 'urgent_not_important' ? 'checked' : '' }}>
+                        <div class="glass-card p-4 peer-checked:border-amber-500 peer-checked:bg-amber-500/10 hover:border-amber-500/50 transition-all">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-2xl">⚡</span>
+                                <span class="font-bold text-white text-sm">Delegate</span>
+                            </div>
+                            <p class="text-xs text-white/50">Urgent & Not Important</p>
+                        </div>
+                    </label>
+
+                    <!-- Not Urgent & Not Important -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="priority" value="not_urgent_not_important" class="peer sr-only" {{ old('priority') == 'not_urgent_not_important' ? 'checked' : '' }} checked>
+                        <div class="glass-card p-4 peer-checked:border-white/20 peer-checked:bg-white/5 hover:border-white/30 transition-all">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-2xl">📋</span>
+                                <span class="font-bold text-white text-sm">Eliminate</span>
+                            </div>
+                            <p class="text-xs text-white/50">Not Urgent & Not Important</p>
+                        </div>
+                    </label>
+                </div>
+                <p class="mt-3 text-xs text-white/30">Select the priority quadrant for this task</p>
+            </div>
+
             <!-- Due Date Input -->
             <div>
                 <label for="due_at" class="block text-sm font-bold text-white mb-3 uppercase tracking-wider">

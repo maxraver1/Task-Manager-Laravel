@@ -82,6 +82,21 @@
                                         @endif
                                     @endif
 
+                                    {{-- Priority Badge (Eisenhower Matrix) --}}
+                                    @php
+                                        $priority = $task->getPriorityQuadrant();
+                                        $priorityClass = match($priority['name']) {
+                                            'urgent_important' => 'priority-do-first',
+                                            'not_urgent_important' => 'priority-schedule',
+                                            'urgent_not_important' => 'priority-delegate',
+                                            default => 'priority-eliminate'
+                                        };
+                                    @endphp
+                                    <span class="{{ $priorityClass }}" title="{{ $priority['description'] }}">
+                                        <span>{{ $priority['icon'] }}</span>
+                                        <span>{{ $priority['label'] }}</span>
+                                    </span>
+
                                     @if($task->due_at)
                                         <div class="flex items-center gap-1.5 text-xs font-semibold {{ $task->due_at->isPast() && !$task->is_completed ? 'text-rose-400' : 'text-white/40' }}">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">

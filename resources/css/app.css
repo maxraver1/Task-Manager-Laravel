@@ -12,6 +12,7 @@
 }
 
 @layer components {
+
     /* Glassmorphism Card */
     .glass-card {
         @apply bg-ultra-dark-card/80 backdrop-blur-glass border border-charcoal rounded-card;
@@ -36,6 +37,27 @@
 
     .status-pill-overdue {
         @apply status-pill bg-rose-500/10 text-rose-400 border border-rose-500/20;
+    }
+
+    /* Priority Badges - Eisenhower Matrix */
+    .priority-badge {
+        @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold;
+    }
+
+    .priority-do-first {
+        @apply priority-badge bg-electric-lime-500/15 text-electric-lime-200 border border-electric-lime-500/30;
+    }
+
+    .priority-schedule {
+        @apply priority-badge bg-blue-500/15 text-blue-300 border border-blue-500/30;
+    }
+
+    .priority-delegate {
+        @apply priority-badge bg-amber-500/15 text-amber-300 border border-amber-500/30;
+    }
+
+    .priority-eliminate {
+        @apply priority-badge bg-white/5 text-white/40 border border-white/10;
     }
 
     /* Status Dot */
@@ -72,6 +94,7 @@
 }
 
 @layer utilities {
+
     /* Smooth Animations */
     .animate-fade-in {
         animation: fadeIn 0.5s ease-in-out;
@@ -103,6 +126,7 @@
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -113,6 +137,7 @@
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -124,6 +149,7 @@
         opacity: 0;
         transform: scale(0.95);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
